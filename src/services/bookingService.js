@@ -28,7 +28,7 @@ async function bookEventTickets(eventId, userId, rawTickets) {
       seatsAvailable: { $gte: ticketCount },
     },
     { $inc: { seatsAvailable: -ticketCount } },
-    { new: true },
+    { returnDocument: 'after' },
   )
 
   if (!updatedEvent) {
@@ -113,7 +113,7 @@ async function cancelBooking(bookingId, userId) {
       status: 'confirmed',
     },
     { $set: { status: 'cancelled' } },
-    { new: true },
+    { returnDocument: 'after' },
   ).populate('event')
 
   if (!updatedBooking) {

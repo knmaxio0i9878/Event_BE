@@ -146,7 +146,7 @@ async function updateEvent(eventId, payload) {
   const updated = await Event.findByIdAndUpdate(
     eventId,
     { $set: validation.data },
-    { new: true, runValidators: true },
+    { returnDocument: 'after', runValidators: true },
   )
   if (!updated) {
     throw new AppError('Event not found.', 404)
@@ -185,7 +185,7 @@ async function addSeatsToEvent(eventId, rawSeats) {
   const updated = await Event.findByIdAndUpdate(
     eventId,
     { $inc: { seatsAvailable: check.seats } },
-    { new: true },
+    { returnDocument: 'after' },
   )
   if (!updated) {
     throw new AppError('Event not found.', 404)
