@@ -1,0 +1,21 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencies & Coverage
+node_modules
+coverage
+.nyc_output
+
+# Environment variables (never commit secrets)
+.env
+.env.local
+.env.*.local
+
+# OS & Editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.sw?
